@@ -14,6 +14,7 @@ public class Principal extends javax.swing.JFrame {
      */
     public Principal() {
         initComponents();
+        Menu.setLocationRelativeTo(this);
     }
 
     /**
@@ -25,11 +26,22 @@ public class Principal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        Menu = new javax.swing.JDialog();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        Inicio = new javax.swing.JButton();
+
+        Menu.setPreferredSize(new java.awt.Dimension(700, 600));
+        Menu.setSize(new java.awt.Dimension(700, 600));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(630, 440));
+        setSize(new java.awt.Dimension(630, 440));
         getContentPane().setLayout(null);
 
         jLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -47,8 +59,39 @@ public class Principal extends javax.swing.JFrame {
         getContentPane().add(jLabel1);
         jLabel1.setBounds(280, 130, 90, 17);
 
+        jLabel4.setText("- JIMENEZ JIMENEZ VERÓNICA ANDREA");
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(170, 170, 290, 17);
+
+        jLabel5.setText("- DÍAZ GONZALEZ ANDREA BELÉN");
+        getContentPane().add(jLabel5);
+        jLabel5.setBounds(190, 210, 280, 17);
+
+        jLabel6.setText("jLabel6");
+        getContentPane().add(jLabel6);
+        jLabel6.setBounds(290, 250, 44, 17);
+
+        jLabel7.setText("jLabel7");
+        getContentPane().add(jLabel7);
+        jLabel7.setBounds(290, 300, 44, 17);
+
+        Inicio.setText("INICIAR");
+        Inicio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                InicioActionPerformed(evt);
+            }
+        });
+        getContentPane().add(Inicio);
+        Inicio.setBounds(260, 360, 90, 23);
+
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void InicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InicioActionPerformed
+       Menu.setVisible(true);
+        Principal.this.setVisible(false);
+    }//GEN-LAST:event_InicioActionPerformed
 
     /**
      * @param args the command line arguments
@@ -86,8 +129,14 @@ public class Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Inicio;
+    private javax.swing.JDialog Menu;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     // End of variables declaration//GEN-END:variables
 }
