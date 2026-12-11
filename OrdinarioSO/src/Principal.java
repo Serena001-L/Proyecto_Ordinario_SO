@@ -35,9 +35,10 @@ public class Principal extends javax.swing.JFrame {
         getContentPane().add(jLabel1);
         jLabel1.setBounds(432, 97, 209, 77);
 
-        jLabel2.setText("jLabel2");
+        jLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel2.setText("SISTEMA OPERATIVO");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(180, 50, 44, 17);
+        jLabel2.setBounds(100, 40, 280, 70);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
