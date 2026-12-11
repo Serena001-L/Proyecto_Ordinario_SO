@@ -1,3 +1,6 @@
+
+import javax.swing.JOptionPane;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -27,6 +30,11 @@ public class Principal extends javax.swing.JFrame {
     private void initComponents() {
 
         Menu = new javax.swing.JDialog();
+        jLabel8 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        Salida = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -36,8 +44,42 @@ public class Principal extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         Inicio = new javax.swing.JButton();
 
-        Menu.setPreferredSize(new java.awt.Dimension(700, 600));
-        Menu.setSize(new java.awt.Dimension(700, 600));
+        Menu.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        Menu.setTitle("MENU");
+        Menu.setPreferredSize(new java.awt.Dimension(320, 330));
+        Menu.setSize(new java.awt.Dimension(320, 330));
+        Menu.addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                MenuWindowClosing(evt);
+            }
+        });
+        Menu.getContentPane().setLayout(null);
+
+        jLabel8.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        jLabel8.setText("-MENU-");
+        Menu.getContentPane().add(jLabel8);
+        jLabel8.setBounds(90, 20, 142, 58);
+
+        jButton1.setText("Parcial 1");
+        Menu.getContentPane().add(jButton1);
+        jButton1.setBounds(110, 100, 90, 23);
+
+        jButton2.setText("Parcial 2");
+        Menu.getContentPane().add(jButton2);
+        jButton2.setBounds(110, 140, 90, 23);
+
+        jButton3.setText("Parcial 3");
+        Menu.getContentPane().add(jButton3);
+        jButton3.setBounds(110, 180, 90, 23);
+
+        Salida.setText("Salir");
+        Salida.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SalidaActionPerformed(evt);
+            }
+        });
+        Menu.getContentPane().add(Salida);
+        Salida.setBounds(110, 220, 90, 23);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(630, 440));
@@ -93,6 +135,20 @@ public class Principal extends javax.swing.JFrame {
         Principal.this.setVisible(false);
     }//GEN-LAST:event_InicioActionPerformed
 
+    private void SalidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalidaActionPerformed
+int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Confirmar salida",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
+                if (opcion == JOptionPane.YES_OPTION) {
+                   System.exit(0); 
+                }        
+    }//GEN-LAST:event_SalidaActionPerformed
+
+    private void MenuWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_MenuWindowClosing
+       int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Confirmar salida",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
+                if (opcion == JOptionPane.YES_OPTION) {
+                   System.exit(0); 
+                }
+    }//GEN-LAST:event_MenuWindowClosing
+
     /**
      * @param args the command line arguments
      */
@@ -102,22 +158,17 @@ public class Principal extends javax.swing.JFrame {
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Principal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Principal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Principal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Principal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
+            
+    try {
+        javax.swing.UIManager.setLookAndFeel(
+            "com.jtattoo.plaf.aluminium.AluminiumLookAndFeel"
+        );
+
+    } catch (Exception ex) {
+        java.util.logging.Logger.getLogger(Principal.class.getName())
+            .log(java.util.logging.Level.SEVERE, null, ex);
+    }
+
         //</editor-fold>
 
         /* Create and display the form */
@@ -131,6 +182,10 @@ public class Principal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Inicio;
     private javax.swing.JDialog Menu;
+    private javax.swing.JButton Salida;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -138,5 +193,6 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     // End of variables declaration//GEN-END:variables
 }
