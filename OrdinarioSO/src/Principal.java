@@ -26,6 +26,7 @@ public class Principal extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(null);
@@ -33,6 +34,10 @@ public class Principal extends javax.swing.JFrame {
         jLabel1.setText("SISTEMA OPERATIVO");
         getContentPane().add(jLabel1);
         jLabel1.setBounds(432, 97, 209, 77);
+
+        jLabel2.setText("jLabel2");
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(180, 50, 44, 17);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -74,5 +79,6 @@ public class Principal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }
