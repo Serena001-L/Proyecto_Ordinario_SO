@@ -25,20 +25,27 @@ public class Principal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(null);
 
-        jLabel1.setText("SISTEMA OPERATIVO");
-        getContentPane().add(jLabel1);
-        jLabel1.setBounds(432, 97, 209, 77);
-
-        jLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        jLabel2.setText("SISTEMA OPERATIVO");
+        jLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        jLabel2.setText("SISTEMAS OPERATIVOS");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(100, 40, 280, 70);
+        jLabel2.setBounds(210, 70, 220, 60);
+
+        jLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel3.setText("PROYECTO ORDINARIO");
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(180, -10, 320, 110);
+
+        jLabel1.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel1.setText("Equipo:");
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(280, 130, 90, 17);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -81,5 +88,6 @@ public class Principal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     // End of variables declaration//GEN-END:variables
 }
