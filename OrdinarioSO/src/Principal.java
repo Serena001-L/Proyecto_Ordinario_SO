@@ -108,9 +108,9 @@ public class Principal extends javax.swing.JFrame {
         getContentPane().add(jLabel5);
         jLabel5.setBounds(190, 210, 280, 17);
 
-        jLabel6.setText("Irving");
+        jLabel6.setText("Irvin Aldair Aragon Castillo");
         getContentPane().add(jLabel6);
-        jLabel6.setBounds(290, 250, 29, 17);
+        jLabel6.setBounds(290, 250, 180, 17);
 
         jLabel7.setText("jLabel7");
         getContentPane().add(jLabel7);
