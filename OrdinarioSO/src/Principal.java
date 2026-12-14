@@ -102,19 +102,19 @@ public class Principal extends javax.swing.JFrame {
 
         jLabel4.setText("- JIMENEZ JIMENEZ VERÓNICA ANDREA");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(170, 170, 290, 16);
+        jLabel4.setBounds(170, 170, 290, 17);
 
         jLabel5.setText("- DÍAZ GONZALEZ ANDREA BELÉN");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(190, 210, 280, 16);
+        jLabel5.setBounds(190, 210, 280, 17);
 
-        jLabel6.setText("jLabel6");
+        jLabel6.setText("Irving");
         getContentPane().add(jLabel6);
-        jLabel6.setBounds(290, 250, 37, 16);
+        jLabel6.setBounds(290, 250, 29, 17);
 
         jLabel7.setText("jLabel7");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(290, 300, 37, 16);
+        jLabel7.setBounds(290, 300, 41, 17);
 
         Inicio.setText("INICIAR");
         Inicio.addActionListener(new java.awt.event.ActionListener() {
