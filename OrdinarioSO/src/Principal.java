@@ -48,6 +48,8 @@ public class Principal extends javax.swing.JFrame {
         Salida = new javax.swing.JButton();
         SJF = new javax.swing.JDialog();
         jLabel9 = new javax.swing.JLabel();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -108,6 +110,14 @@ public class Principal extends javax.swing.JFrame {
         jLabel9.setText("SJF");
         SJF.getContentPane().add(jLabel9);
         jLabel9.setBounds(170, 20, 140, 90);
+
+        jButton4.setText("jButton4");
+        SJF.getContentPane().add(jButton4);
+        jButton4.setBounds(170, 230, 84, 23);
+
+        jButton5.setText("jButton5");
+        SJF.getContentPane().add(jButton5);
+        jButton5.setBounds(170, 340, 84, 23);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
@@ -229,6 +239,8 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
