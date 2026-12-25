@@ -44,8 +44,8 @@ public class Principal extends javax.swing.JFrame {
         btnPaso = new javax.swing.JButton();
         lblReloj = new javax.swing.JLabel();
         lblEstado = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        lblPromedios = new javax.swing.JLabel();
+        tblProcesos = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
@@ -129,9 +129,9 @@ public class Principal extends javax.swing.JFrame {
         SJF.getContentPane().add(lblEstado);
         lblEstado.setBounds(370, 240, 140, 40);
 
-        jLabel14.setText("jLabel14");
-        SJF.getContentPane().add(jLabel14);
-        jLabel14.setBounds(930, 50, 53, 17);
+        lblPromedios.setText("`WT prom: --");
+        SJF.getContentPane().add(lblPromedios);
+        lblPromedios.setBounds(930, 50, 81, 17);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -144,10 +144,10 @@ public class Principal extends javax.swing.JFrame {
                 "Proceso", "AT", "BT", "Restante", "CT", "TAT", "WT", "Estado"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        tblProcesos.setViewportView(jTable1);
 
-        SJF.getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(70, 300, 1210, 270);
+        SJF.getContentPane().add(tblProcesos);
+        tblProcesos.setBounds(70, 300, 1210, 270);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
@@ -275,7 +275,6 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -284,9 +283,10 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblEstado;
+    private javax.swing.JLabel lblPromedios;
     private javax.swing.JLabel lblReloj;
+    private javax.swing.JScrollPane tblProcesos;
     // End of variables declaration//GEN-END:variables
 }
