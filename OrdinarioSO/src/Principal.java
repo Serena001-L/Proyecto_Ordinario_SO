@@ -50,6 +50,8 @@ public class Principal extends javax.swing.JFrame {
         jLabel9 = new javax.swing.JLabel();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -113,11 +115,27 @@ public class Principal extends javax.swing.JFrame {
 
         jButton4.setText("Simular SJF");
         SJF.getContentPane().add(jButton4);
-        jButton4.setBounds(130, 180, 200, 50);
+        jButton4.setBounds(90, 140, 200, 50);
 
         jButton5.setText("Limpiar");
         SJF.getContentPane().add(jButton5);
-        jButton5.setBounds(170, 340, 77, 23);
+        jButton5.setBounds(340, 130, 200, 50);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        SJF.getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(60, 260, 830, 300);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
@@ -252,5 +270,7 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }
