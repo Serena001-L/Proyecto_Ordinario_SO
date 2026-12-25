@@ -111,9 +111,9 @@ public class Principal extends javax.swing.JFrame {
         SJF.getContentPane().add(jLabel9);
         jLabel9.setBounds(170, 20, 140, 90);
 
-        jButton4.setText("jButton4");
+        jButton4.setText("Simular SJF");
         SJF.getContentPane().add(jButton4);
-        jButton4.setBounds(170, 230, 84, 23);
+        jButton4.setBounds(130, 180, 200, 50);
 
         jButton5.setText("jButton5");
         SJF.getContentPane().add(jButton5);
