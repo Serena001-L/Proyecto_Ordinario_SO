@@ -47,6 +47,9 @@ public class Principal extends javax.swing.JFrame {
         lblPromedios = new javax.swing.JLabel();
         tblProcesos = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        pnlGantt = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtBitacora = new javax.swing.JTextArea();
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -107,7 +110,7 @@ public class Principal extends javax.swing.JFrame {
         jLabel9.setText("SJF");
         jLabel9.setMinimumSize(new java.awt.Dimension(1300, 1200));
         SJF.getContentPane().add(jLabel9);
-        jLabel9.setBounds(660, 30, 140, 90);
+        jLabel9.setBounds(640, 10, 140, 90);
 
         btnAuto.setText("Auto / Pausa");
         SJF.getContentPane().add(btnAuto);
@@ -148,6 +151,18 @@ public class Principal extends javax.swing.JFrame {
 
         SJF.getContentPane().add(tblProcesos);
         tblProcesos.setBounds(70, 300, 1210, 270);
+
+        pnlGantt.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Gantt por tiempo", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("sansserif", 1, 18))); // NOI18N
+        SJF.getContentPane().add(pnlGantt);
+        pnlGantt.setBounds(150, 610, 670, 60);
+
+        txtBitacora.setEditable(false);
+        txtBitacora.setColumns(20);
+        txtBitacora.setRows(5);
+        jScrollPane1.setViewportView(txtBitacora);
+
+        SJF.getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(900, 610, 274, 91);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
@@ -283,10 +298,13 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblPromedios;
     private javax.swing.JLabel lblReloj;
+    private javax.swing.JPanel pnlGantt;
     private javax.swing.JScrollPane tblProcesos;
+    private javax.swing.JTextArea txtBitacora;
     // End of variables declaration//GEN-END:variables
 }
