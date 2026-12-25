@@ -39,6 +39,7 @@ public class Principal extends javax.swing.JFrame {
         jLabel9 = new javax.swing.JLabel();
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -103,7 +104,11 @@ public class Principal extends javax.swing.JFrame {
         jLabel10.setFont(new java.awt.Font("DejaVu Serif", 1, 48)); // NOI18N
         jLabel10.setText("SEMAFORO");
         Semaforo.getContentPane().add(jLabel10);
-        jLabel10.setBounds(40, 30, 390, 100);
+        jLabel10.setBounds(160, 40, 390, 100);
+
+        jLabel11.setText("jLabel11");
+        Semaforo.getContentPane().add(jLabel11);
+        jLabel11.setBounds(230, 240, 53, 17);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
@@ -215,6 +220,7 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
