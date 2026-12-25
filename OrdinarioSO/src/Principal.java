@@ -42,9 +42,11 @@ public class Principal extends javax.swing.JFrame {
         btnAuto = new javax.swing.JButton();
         btnReiniciar = new javax.swing.JButton();
         btnPaso = new javax.swing.JButton();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
+        lblReloj = new javax.swing.JLabel();
+        lblEstado = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -119,17 +121,33 @@ public class Principal extends javax.swing.JFrame {
         SJF.getContentPane().add(btnPaso);
         btnPaso.setBounds(80, 150, 180, 40);
 
-        jLabel12.setText("jLabel12");
-        SJF.getContentPane().add(jLabel12);
-        jLabel12.setBounds(160, 260, 53, 17);
+        lblReloj.setText("Reloj t= 0");
+        SJF.getContentPane().add(lblReloj);
+        lblReloj.setBounds(80, 240, 100, 30);
 
-        jLabel13.setText("jLabel13");
-        SJF.getContentPane().add(jLabel13);
-        jLabel13.setBounds(380, 270, 53, 17);
+        lblEstado.setText("Listo para iniciar");
+        SJF.getContentPane().add(lblEstado);
+        lblEstado.setBounds(370, 240, 140, 40);
 
         jLabel14.setText("jLabel14");
         SJF.getContentPane().add(jLabel14);
-        jLabel14.setBounds(350, 490, 53, 17);
+        jLabel14.setBounds(930, 50, 53, 17);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Proceso", "AT", "BT", "Restante", "CT", "TAT", "WT", "Estado"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        SJF.getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(70, 300, 1210, 270);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
@@ -257,8 +275,6 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -268,5 +284,9 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblEstado;
+    private javax.swing.JLabel lblReloj;
     // End of variables declaration//GEN-END:variables
 }
