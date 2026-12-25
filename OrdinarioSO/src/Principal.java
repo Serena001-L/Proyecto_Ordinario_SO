@@ -28,6 +28,7 @@ public class Principal extends javax.swing.JFrame {
     public Principal() {
         initComponents();
         Menu.setLocationRelativeTo(this);
+        initSJFDialog();
     }
 
     /**
