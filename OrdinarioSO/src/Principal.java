@@ -81,6 +81,7 @@ public class Principal extends javax.swing.JFrame {
         Salida.setBounds(110, 220, 90, 23);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(500, 500));
         setPreferredSize(new java.awt.Dimension(630, 440));
         setSize(new java.awt.Dimension(630, 440));
         getContentPane().setLayout(null);
@@ -88,7 +89,7 @@ public class Principal extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         jLabel2.setText("SISTEMAS OPERATIVOS");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(210, 70, 220, 60);
+        jLabel2.setBounds(210, 70, 340, 60);
 
         jLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jLabel3.setText("PROYECTO ORDINARIO");
@@ -106,15 +107,15 @@ public class Principal extends javax.swing.JFrame {
 
         jLabel5.setText("- DÍAZ GONZALEZ ANDREA BELÉN");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(190, 210, 280, 17);
+        jLabel5.setBounds(170, 210, 280, 17);
 
         jLabel6.setText("Irvin Aldair Aragon Castillo");
         getContentPane().add(jLabel6);
         jLabel6.setBounds(290, 250, 180, 17);
 
-        jLabel7.setText("jLabel7");
+        jLabel7.setText("Arturo");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(290, 300, 41, 17);
+        jLabel7.setBounds(290, 300, 40, 17);
 
         Inicio.setText("INICIAR");
         Inicio.addActionListener(new java.awt.event.ActionListener() {
