@@ -87,6 +87,10 @@ public class Principal extends javax.swing.JFrame {
         Menu.getContentPane().add(Salida);
         Salida.setBounds(150, 410, 290, 60);
 
+        SJF.setMinimumSize(new java.awt.Dimension(500, 500));
+
+        Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
         setPreferredSize(new java.awt.Dimension(630, 440));
