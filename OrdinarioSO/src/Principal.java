@@ -1,6 +1,11 @@
 
 import javax.swing.JOptionPane;
-
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -108,7 +113,7 @@ public class Principal extends javax.swing.JFrame {
 
         jLabel11.setText("jLabel11");
         Semaforo.getContentPane().add(jLabel11);
-        jLabel11.setBounds(230, 240, 200, 17);
+        jLabel11.setBounds(140, 190, 200, 17);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
