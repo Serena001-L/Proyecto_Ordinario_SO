@@ -46,7 +46,8 @@ public class Principal extends javax.swing.JFrame {
 
         Menu.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         Menu.setTitle("MENU");
-        Menu.setSize(new java.awt.Dimension(320, 330));
+        Menu.setModal(true);
+        Menu.setSize(new java.awt.Dimension(600, 700));
         Menu.addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 MenuWindowClosing(evt);
@@ -54,23 +55,27 @@ public class Principal extends javax.swing.JFrame {
         });
         Menu.getContentPane().setLayout(null);
 
-        jLabel8.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("DejaVu Serif", 1, 36)); // NOI18N
         jLabel8.setText("-MENU-");
         Menu.getContentPane().add(jLabel8);
-        jLabel8.setBounds(90, 20, 142, 58);
+        jLabel8.setBounds(210, 70, 210, 58);
 
+        jButton1.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         jButton1.setText("Parcial 1");
         Menu.getContentPane().add(jButton1);
-        jButton1.setBounds(110, 100, 90, 23);
+        jButton1.setBounds(150, 180, 290, 60);
 
+        jButton2.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         jButton2.setText("Parcial 2");
         Menu.getContentPane().add(jButton2);
-        jButton2.setBounds(110, 140, 90, 23);
+        jButton2.setBounds(150, 250, 290, 60);
 
+        jButton3.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         jButton3.setText("Parcial 3");
         Menu.getContentPane().add(jButton3);
-        jButton3.setBounds(110, 180, 90, 23);
+        jButton3.setBounds(150, 320, 290, 60);
 
+        Salida.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         Salida.setText("Salir");
         Salida.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -78,7 +83,7 @@ public class Principal extends javax.swing.JFrame {
             }
         });
         Menu.getContentPane().add(Salida);
-        Salida.setBounds(110, 220, 90, 23);
+        Salida.setBounds(150, 410, 290, 60);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
@@ -111,11 +116,11 @@ public class Principal extends javax.swing.JFrame {
 
         jLabel6.setText("Irvin Aldair Aragon Castillo");
         getContentPane().add(jLabel6);
-        jLabel6.setBounds(290, 250, 180, 17);
+        jLabel6.setBounds(180, 250, 180, 17);
 
         jLabel7.setText("Arturo");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(290, 300, 40, 17);
+        jLabel7.setBounds(180, 280, 40, 17);
 
         Inicio.setText("INICIAR");
         Inicio.addActionListener(new java.awt.event.ActionListener() {
