@@ -40,8 +40,11 @@ public class Principal extends javax.swing.JFrame {
         SJF = new javax.swing.JDialog();
         jLabel9 = new javax.swing.JLabel();
         btnAuto = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        btnReiniciar = new javax.swing.JButton();
         btnPaso = new javax.swing.JButton();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -108,13 +111,25 @@ public class Principal extends javax.swing.JFrame {
         SJF.getContentPane().add(btnAuto);
         btnAuto.setBounds(290, 150, 170, 40);
 
-        jButton5.setText("jButton5");
-        SJF.getContentPane().add(jButton5);
-        jButton5.setBounds(540, 170, 84, 23);
+        btnReiniciar.setText("Reiniciar");
+        SJF.getContentPane().add(btnReiniciar);
+        btnReiniciar.setBounds(490, 150, 180, 40);
 
         btnPaso.setText("Siguiente tick");
         SJF.getContentPane().add(btnPaso);
         btnPaso.setBounds(80, 150, 180, 40);
+
+        jLabel12.setText("jLabel12");
+        SJF.getContentPane().add(jLabel12);
+        jLabel12.setBounds(160, 260, 53, 17);
+
+        jLabel13.setText("jLabel13");
+        SJF.getContentPane().add(jLabel13);
+        jLabel13.setBounds(380, 270, 53, 17);
+
+        jLabel14.setText("jLabel14");
+        SJF.getContentPane().add(jLabel14);
+        jLabel14.setBounds(350, 490, 53, 17);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
@@ -235,13 +250,16 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JDialog Semaforo;
     private javax.swing.JButton btnAuto;
     private javax.swing.JButton btnPaso;
+    private javax.swing.JButton btnReiniciar;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
