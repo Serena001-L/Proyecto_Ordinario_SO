@@ -115,9 +115,9 @@ public class Principal extends javax.swing.JFrame {
         SJF.getContentPane().add(jButton4);
         jButton4.setBounds(130, 180, 200, 50);
 
-        jButton5.setText("jButton5");
+        jButton5.setText("Limpiar");
         SJF.getContentPane().add(jButton5);
-        jButton5.setBounds(170, 340, 84, 23);
+        jButton5.setBounds(170, 340, 77, 23);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
