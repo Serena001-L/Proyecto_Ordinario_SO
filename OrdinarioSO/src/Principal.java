@@ -16,6 +16,11 @@ import javax.swing.table.DefaultTableModel;
  * @author so07
  */
 public class Principal extends javax.swing.JFrame {
+    private JTable tablaSJF;
+    private DefaultTableModel modeloSJF;
+    private JLabel lblPromEsperaSJF;
+    private JLabel lblPromRetornoSJF;
+    private PanelGanttSJF panelGanttSJF;
 // Esta es la version donde me de prueba
     /**
      * Creates new form Principal
