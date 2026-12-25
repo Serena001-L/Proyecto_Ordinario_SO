@@ -126,15 +126,15 @@ public class Principal extends javax.swing.JFrame {
 
         lblReloj.setText("Reloj t= 0");
         SJF.getContentPane().add(lblReloj);
-        lblReloj.setBounds(80, 240, 100, 30);
+        lblReloj.setBounds(730, 150, 140, 40);
 
         lblEstado.setText("Listo para iniciar");
         SJF.getContentPane().add(lblEstado);
-        lblEstado.setBounds(370, 240, 140, 40);
+        lblEstado.setBounds(920, 150, 140, 40);
 
         lblPromedios.setText("`WT prom: --");
         SJF.getContentPane().add(lblPromedios);
-        lblPromedios.setBounds(930, 50, 81, 17);
+        lblPromedios.setBounds(70, 660, 680, 50);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -150,19 +150,20 @@ public class Principal extends javax.swing.JFrame {
         tblProcesos.setViewportView(jTable1);
 
         SJF.getContentPane().add(tblProcesos);
-        tblProcesos.setBounds(70, 300, 1210, 270);
+        tblProcesos.setBounds(70, 220, 1210, 340);
 
         pnlGantt.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Gantt por tiempo", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("sansserif", 1, 18))); // NOI18N
         SJF.getContentPane().add(pnlGantt);
-        pnlGantt.setBounds(150, 610, 670, 60);
+        pnlGantt.setBounds(70, 590, 1210, 60);
 
         txtBitacora.setEditable(false);
         txtBitacora.setColumns(20);
+        txtBitacora.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
         txtBitacora.setRows(5);
         jScrollPane1.setViewportView(txtBitacora);
 
         SJF.getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(900, 610, 274, 91);
+        jScrollPane1.setBounds(70, 750, 1210, 70);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
