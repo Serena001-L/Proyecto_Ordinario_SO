@@ -36,6 +36,7 @@ public class Principal extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         Salida = new javax.swing.JButton();
         SJF = new javax.swing.JDialog();
+        jLabel9 = new javax.swing.JLabel();
         Semaforo = new javax.swing.JDialog();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -88,6 +89,12 @@ public class Principal extends javax.swing.JFrame {
         Salida.setBounds(150, 410, 290, 60);
 
         SJF.setMinimumSize(new java.awt.Dimension(500, 500));
+        SJF.getContentPane().setLayout(null);
+
+        jLabel9.setFont(new java.awt.Font("Serif", 1, 48)); // NOI18N
+        jLabel9.setText("SJF");
+        SJF.getContentPane().add(jLabel9);
+        jLabel9.setBounds(170, 20, 140, 90);
 
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
 
@@ -207,5 +214,6 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     // End of variables declaration//GEN-END:variables
 }
