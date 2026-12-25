@@ -128,11 +128,14 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="jLabel10">
           <Properties>
-            <Property name="text" type="java.lang.String" value="jLabel10"/>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="DejaVu Serif" size="48" style="1"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="SEMAFORO"/>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="190" y="50" width="-1" height="-1"/>
+              <AbsoluteConstraints x="40" y="30" width="390" height="100"/>
             </Constraint>
           </Constraints>
         </Component>

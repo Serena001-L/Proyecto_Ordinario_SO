@@ -100,9 +100,10 @@ public class Principal extends javax.swing.JFrame {
         Semaforo.setMinimumSize(new java.awt.Dimension(500, 500));
         Semaforo.getContentPane().setLayout(null);
 
-        jLabel10.setText("jLabel10");
+        jLabel10.setFont(new java.awt.Font("DejaVu Serif", 1, 48)); // NOI18N
+        jLabel10.setText("SEMAFORO");
         Semaforo.getContentPane().add(jLabel10);
-        jLabel10.setBounds(190, 50, 53, 17);
+        jLabel10.setBounds(40, 30, 390, 100);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
