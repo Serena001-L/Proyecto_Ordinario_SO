@@ -105,6 +105,10 @@ private void actualizarMVT() {
         tblMemoria = new javax.swing.JTable();
         lblLibre = new javax.swing.JLabel();
         Parcial2 = new javax.swing.JDialog();
+        jLabel14 = new javax.swing.JLabel();
+        btnRR = new javax.swing.JButton();
+        btnSFJ = new javax.swing.JButton();
+        btnFCFS = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -333,6 +337,25 @@ private void actualizarMVT() {
         MVT.getContentPane().add(lblLibre);
         lblLibre.setBounds(60, 440, 150, 40);
 
+        Parcial2.getContentPane().setLayout(null);
+
+        jLabel14.setFont(new java.awt.Font("Source Sans Pro Black", 1, 24)); // NOI18N
+        jLabel14.setText("Parcial  2");
+        Parcial2.getContentPane().add(jLabel14);
+        jLabel14.setBounds(190, 10, 170, 30);
+
+        btnRR.setText("RR");
+        Parcial2.getContentPane().add(btnRR);
+        btnRR.setBounds(100, 210, 280, 50);
+
+        btnSFJ.setText("SFJ");
+        Parcial2.getContentPane().add(btnSFJ);
+        btnSFJ.setBounds(100, 60, 280, 50);
+
+        btnFCFS.setText("FCFS");
+        Parcial2.getContentPane().add(btnFCFS);
+        btnFCFS.setBounds(100, 140, 280, 50);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
         setPreferredSize(new java.awt.Dimension(630, 440));
@@ -547,13 +570,16 @@ actualizarMVT();
     private javax.swing.JButton btnAsignar;
     private javax.swing.JButton btnAuto;
     private javax.swing.JButton btnCompactar;
+    private javax.swing.JButton btnFCFS;
     private javax.swing.JButton btnLiberar;
     private javax.swing.JButton btnMVT;
     private javax.swing.JButton btnParcial2;
     private javax.swing.JButton btnPaso;
+    private javax.swing.JButton btnRR;
     private javax.swing.JButton btnRegresarP3;
     private javax.swing.JButton btnReinicia;
     private javax.swing.JButton btnReiniciar;
+    private javax.swing.JButton btnSFJ;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
@@ -561,6 +587,7 @@ actualizarMVT();
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
