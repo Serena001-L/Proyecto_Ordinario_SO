@@ -53,6 +53,7 @@ public class Principal extends javax.swing.JFrame {
         Semaforo = new javax.swing.JDialog();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
+        Parcial3 = new javax.swing.JDialog();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -177,6 +178,8 @@ public class Principal extends javax.swing.JFrame {
         Semaforo.getContentPane().add(jLabel11);
         jLabel11.setBounds(140, 190, 200, 16);
 
+        Parcial3.getContentPane().setLayout(null);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
         setPreferredSize(new java.awt.Dimension(630, 440));
@@ -279,6 +282,7 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Inicio;
     private javax.swing.JDialog Menu;
+    private javax.swing.JDialog Parcial3;
     private javax.swing.JDialog SJF;
     private javax.swing.JButton Salida;
     private javax.swing.JDialog Semaforo;
