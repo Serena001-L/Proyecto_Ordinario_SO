@@ -356,7 +356,7 @@ private void actualizarMVT() {
         getContentPane().add(jLabel5);
         jLabel5.setBounds(170, 210, 280, 16);
 
-        jLabel6.setText("Irvin Aldair Aragon Castillo");
+        jLabel6.setText("- IRVIN");
         getContentPane().add(jLabel6);
         jLabel6.setBounds(180, 250, 180, 16);
 
