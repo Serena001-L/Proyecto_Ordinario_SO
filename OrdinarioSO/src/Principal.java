@@ -276,7 +276,7 @@ private void actualizarMVT() {
             }
         });
         MVT.getContentPane().add(btnAsignar);
-        btnAsignar.setBounds(20, 130, 72, 23);
+        btnAsignar.setBounds(80, 130, 72, 23);
 
         btnLiberar.setText("Liberar");
         btnLiberar.addActionListener(new java.awt.event.ActionListener() {
@@ -285,7 +285,7 @@ private void actualizarMVT() {
             }
         });
         MVT.getContentPane().add(btnLiberar);
-        btnLiberar.setBounds(110, 130, 72, 23);
+        btnLiberar.setBounds(210, 130, 72, 23);
 
         btnCompactar.setText("Compactar");
         btnCompactar.addActionListener(new java.awt.event.ActionListener() {
@@ -294,7 +294,7 @@ private void actualizarMVT() {
             }
         });
         MVT.getContentPane().add(btnCompactar);
-        btnCompactar.setBounds(200, 130, 89, 23);
+        btnCompactar.setBounds(320, 130, 89, 23);
 
         btnReinicia.setText("Reiniciar");
         btnReinicia.addActionListener(new java.awt.event.ActionListener() {
@@ -303,7 +303,7 @@ private void actualizarMVT() {
             }
         });
         MVT.getContentPane().add(btnReinicia);
-        btnReinicia.setBounds(310, 130, 80, 23);
+        btnReinicia.setBounds(450, 130, 80, 23);
         MVT.getContentPane().add(txtTamano);
         txtTamano.setBounds(130, 80, 110, 22);
 
@@ -321,7 +321,7 @@ private void actualizarMVT() {
         scrMemoria.setViewportView(tblMemoria);
 
         MVT.getContentPane().add(scrMemoria);
-        scrMemoria.setBounds(110, 160, 350, 260);
+        scrMemoria.setBounds(90, 160, 350, 260);
 
         lblLibre.setText("Memoria libre");
         MVT.getContentPane().add(lblLibre);
