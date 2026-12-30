@@ -65,8 +65,8 @@ public class Principal extends javax.swing.JFrame {
         btnCompactar = new javax.swing.JButton();
         btnReinicia = new javax.swing.JButton();
         txtTamano = new javax.swing.JTextField();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        scrMemoria = new javax.swing.JScrollPane();
+        tblMemoria = new javax.swing.JTable();
         lblLibre = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -202,6 +202,11 @@ public class Principal extends javax.swing.JFrame {
         Parcial3.getContentPane().setLayout(null);
 
         btnMVT.setText("MVT");
+        btnMVT.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMVTActionPerformed(evt);
+            }
+        });
         Parcial3.getContentPane().add(btnMVT);
         btnMVT.setBounds(40, 70, 72, 23);
 
@@ -229,24 +234,44 @@ public class Principal extends javax.swing.JFrame {
         jLabel13.setBounds(40, 80, 61, 16);
 
         btnAsignar.setText("Asignar");
+        btnAsignar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAsignarActionPerformed(evt);
+            }
+        });
         SimulacionMVT.getContentPane().add(btnAsignar);
         btnAsignar.setBounds(20, 130, 72, 23);
 
         btnLiberar.setText("Liberar");
+        btnLiberar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLiberarActionPerformed(evt);
+            }
+        });
         SimulacionMVT.getContentPane().add(btnLiberar);
         btnLiberar.setBounds(100, 130, 72, 23);
 
         btnCompactar.setText("Compactar");
+        btnCompactar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCompactarActionPerformed(evt);
+            }
+        });
         SimulacionMVT.getContentPane().add(btnCompactar);
         btnCompactar.setBounds(180, 130, 88, 23);
 
         btnReinicia.setText("Reiniciar");
+        btnReinicia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReiniciaActionPerformed(evt);
+            }
+        });
         SimulacionMVT.getContentPane().add(btnReinicia);
         btnReinicia.setBounds(280, 130, 80, 23);
         SimulacionMVT.getContentPane().add(txtTamano);
         txtTamano.setBounds(120, 80, 71, 22);
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tblMemoria.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -257,10 +282,10 @@ public class Principal extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane2.setViewportView(jTable2);
+        scrMemoria.setViewportView(tblMemoria);
 
-        SimulacionMVT.getContentPane().add(jScrollPane2);
-        jScrollPane2.setBounds(170, 170, 290, 240);
+        SimulacionMVT.getContentPane().add(scrMemoria);
+        scrMemoria.setBounds(170, 170, 290, 240);
 
         lblLibre.setText("Memoria libre");
         SimulacionMVT.getContentPane().add(lblLibre);
@@ -348,6 +373,91 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
         Parcial3.setVisible(true);
     }//GEN-LAST:event_jButton3ActionPerformed
 
+    private void btnMVTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMVTActionPerformed
+        // TODO add your handling code here:
+       System.out.println("Clic en MVT");   // línea de prueba
+    actualizarMVT();
+    MVT.setSize(800, 600);
+    MVT.setLocationRelativeTo(Parcial3);
+    MVT.setVisible(true);
+    }//GEN-LAST:event_btnMVTActionPerformed
+
+    private void btnAsignarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsignarActionPerformed
+        // TODO add your handling code here:
+        
+        String nombre = txtProceso.getText().trim();
+int tam;
+try {
+    tam = Integer.parseInt(txtTamano.getText().trim());
+} catch (NumberFormatException e) {
+    JOptionPane.showMessageDialog(MVT, "El tamaño debe ser un número entero");
+    return;
+}
+if (nombre.isEmpty() || tam <= 0 || buscar(nombre) != -1) {
+    JOptionPane.showMessageDialog(MVT, "Nombre vacío o repetido, o tamaño no válido");
+    return;
+}
+for (int i = 0; i < nombres.size(); i++) {
+    if (nombres.get(i) == null && tamanos.get(i) >= tam) {
+        int sobra = tamanos.get(i) - tam;
+        nombres.set(i, nombre);
+        tamanos.set(i, tam);
+        if (sobra > 0) {
+            nombres.add(i + 1, null);
+            tamanos.add(i + 1, sobra);
+        }
+        actualizarMVT();
+        return;
+    }
+}
+JOptionPane.showMessageDialog(MVT, "No hay un hueco suficiente. Libera o compacta.");
+
+    }//GEN-LAST:event_btnAsignarActionPerformed
+
+    private void btnLiberarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLiberarActionPerformed
+        // TODO add your handling code here:
+        
+        int pos = buscar(txtProceso.getText().trim());
+if (pos <= 0) { // no existe, o es el SO
+    JOptionPane.showMessageDialog(MVT, "No se puede liberar ese proceso");
+    return;
+}
+nombres.set(pos, null);
+for (int i = nombres.size() - 2; i >= 0; i--) {
+    if (nombres.get(i) == null && nombres.get(i + 1) == null) {
+        tamanos.set(i, tamanos.get(i) + tamanos.get(i + 1));
+        nombres.remove(i + 1);
+        tamanos.remove(i + 1);
+    }
+}
+actualizarMVT();
+    }//GEN-LAST:event_btnLiberarActionPerformed
+
+    private void btnCompactarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompactarActionPerformed
+        // TODO add your handling code here:
+        int libre = 0;
+for (int i = nombres.size() - 1; i >= 0; i--) {
+    if (nombres.get(i) == null) {
+        libre += tamanos.get(i);
+        nombres.remove(i);
+        tamanos.remove(i);
+    }
+}
+if (libre > 0) {
+    nombres.add(null);
+    tamanos.add(libre);
+}
+actualizarMVT();
+    }//GEN-LAST:event_btnCompactarActionPerformed
+
+    private void btnReiniciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReiniciaActionPerformed
+        // TODO add your handling code here:
+        
+        reiniciaMemoria();
+actualizaMVT();
+
+    }//GEN-LAST:event_btnReiniciaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -412,14 +522,14 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblLibre;
     private javax.swing.JLabel lblPromedios;
     private javax.swing.JLabel lblReloj;
     private javax.swing.JPanel pnlGantt;
+    private javax.swing.JScrollPane scrMemoria;
+    private javax.swing.JTable tblMemoria;
     private javax.swing.JScrollPane tblProcesos;
     private javax.swing.JTextArea txtBitacora;
     private javax.swing.JTextField txtProceso;
