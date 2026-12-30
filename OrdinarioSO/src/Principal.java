@@ -649,6 +649,21 @@ actualizarMVT();
         FCFS.setVisible(true);
         ProcesosFCFS[] procesosfcfs = new ProcesosFCFS[4];
         
+        procesosfcfs[0] = new ProcesosFCFS(
+        "P1", Integer.parseInt(txtllegada1.getText().trim()), Integer.parseInt(txtRafaga1.getText().trim())
+        );
+        
+        procesosfcfs[1] = new ProcesosFCFS(
+        "P2", Integer.parseInt(txtllegada2.getText().trim()), Integer.parseInt(txtRafaga2.getText().trim())
+        );
+        
+        procesosfcfs[2] = new ProcesosFCFS(
+        "P3", Integer.parseInt(txtllegada3.getText().trim()), Integer.parseInt(txtRafaga3.getText().trim())
+        );
+        
+        procesosfcfs[3] = new ProcesosFCFS(
+        "P4", Integer.parseInt(txtllegada4.getText().trim()), Integer.parseInt(txtRafaga4.getText().trim())
+        );
         
     }//GEN-LAST:event_btnFCFSActionPerformed
 
