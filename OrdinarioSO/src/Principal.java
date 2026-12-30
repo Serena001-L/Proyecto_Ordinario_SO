@@ -175,7 +175,7 @@ public class Principal extends javax.swing.JFrame {
 
         jLabel11.setText("jLabel11");
         Semaforo.getContentPane().add(jLabel11);
-        jLabel11.setBounds(140, 190, 200, 17);
+        jLabel11.setBounds(140, 190, 200, 16);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
@@ -200,19 +200,19 @@ public class Principal extends javax.swing.JFrame {
 
         jLabel4.setText("- JIMENEZ JIMENEZ VERÓNICA ANDREA");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(170, 170, 290, 17);
+        jLabel4.setBounds(170, 170, 290, 16);
 
         jLabel5.setText("- DÍAZ GONZALEZ ANDREA BELÉN");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(170, 210, 280, 17);
+        jLabel5.setBounds(170, 210, 280, 16);
 
         jLabel6.setText("Irvin Aldair Aragon Castillo");
         getContentPane().add(jLabel6);
-        jLabel6.setBounds(180, 250, 180, 17);
+        jLabel6.setBounds(180, 250, 180, 16);
 
-        jLabel7.setText("Arturo");
+        jLabel7.setText("Arturo Manuel");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(180, 280, 40, 17);
+        jLabel7.setBounds(180, 280, 100, 16);
 
         Inicio.setText("INICIAR");
         Inicio.addActionListener(new java.awt.event.ActionListener() {
