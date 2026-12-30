@@ -109,6 +109,7 @@ private void actualizarMVT() {
         btnRR = new javax.swing.JButton();
         btnSFJ = new javax.swing.JButton();
         btnFCFS = new javax.swing.JButton();
+        FCFS = new javax.swing.JDialog();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -353,8 +354,15 @@ private void actualizarMVT() {
         btnSFJ.setBounds(100, 60, 280, 50);
 
         btnFCFS.setText("FCFS");
+        btnFCFS.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFCFSActionPerformed(evt);
+            }
+        });
         Parcial2.getContentPane().add(btnFCFS);
         btnFCFS.setBounds(100, 140, 280, 50);
+
+        FCFS.getContentPane().setLayout(null);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
@@ -528,6 +536,11 @@ actualizarMVT();
         Parcial2.setVisible(true);
     }//GEN-LAST:event_btnParcial2ActionPerformed
 
+    private void btnFCFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFCFSActionPerformed
+        // TODO add your handling code here:
+        FCFS.setVisible(true);
+    }//GEN-LAST:event_btnFCFSActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -559,6 +572,7 @@ actualizarMVT();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JDialog FCFS;
     private javax.swing.JButton Inicio;
     private javax.swing.JDialog MVT;
     private javax.swing.JDialog Menu;
