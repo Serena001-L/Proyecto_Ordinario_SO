@@ -54,6 +54,8 @@ public class Principal extends javax.swing.JFrame {
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         Parcial3 = new javax.swing.JDialog();
+        btnMVT = new javax.swing.JButton();
+        btnRegresarP3 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -91,6 +93,11 @@ public class Principal extends javax.swing.JFrame {
 
         jButton3.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         jButton3.setText("Parcial 3");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
         Menu.getContentPane().add(jButton3);
         jButton3.setBounds(150, 320, 290, 60);
 
@@ -178,7 +185,22 @@ public class Principal extends javax.swing.JFrame {
         Semaforo.getContentPane().add(jLabel11);
         jLabel11.setBounds(140, 190, 200, 16);
 
+        Parcial3.setTitle("Parcial 3");
+        Parcial3.setModal(true);
         Parcial3.getContentPane().setLayout(null);
+
+        btnMVT.setText("MVT");
+        Parcial3.getContentPane().add(btnMVT);
+        btnMVT.setBounds(40, 70, 72, 23);
+
+        btnRegresarP3.setText("Regresar");
+        btnRegresarP3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegresarP3ActionPerformed(evt);
+            }
+        });
+        Parcial3.getContentPane().add(btnRegresarP3);
+        btnRegresarP3.setBounds(90, 240, 120, 23);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
@@ -249,6 +271,19 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
                 }
     }//GEN-LAST:event_MenuWindowClosing
 
+    private void btnRegresarP3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarP3ActionPerformed
+        // TODO add your handling code here:
+        
+        Parcial3.setVisible(false);
+    }//GEN-LAST:event_btnRegresarP3ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+        Parcial3.setSize(500, 350);
+        Parcial3.setLocationRelativeTo(Menu);
+        Parcial3.setVisible(true);
+    }//GEN-LAST:event_jButton3ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -287,7 +322,9 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JButton Salida;
     private javax.swing.JDialog Semaforo;
     private javax.swing.JButton btnAuto;
+    private javax.swing.JButton btnMVT;
     private javax.swing.JButton btnPaso;
+    private javax.swing.JButton btnRegresarP3;
     private javax.swing.JButton btnReiniciar;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
