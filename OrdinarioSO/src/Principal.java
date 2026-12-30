@@ -76,7 +76,7 @@ static class ProcesosFCFS{
         this.rafagaFCFS = rafagaFCFS;
     }
 }
-
+//----//
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -129,6 +129,27 @@ static class ProcesosFCFS{
         btnSFJ = new javax.swing.JButton();
         btnFCFS = new javax.swing.JButton();
         FCFS = new javax.swing.JDialog();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        txtRafaga4 = new javax.swing.JTextField();
+        txtllegada4 = new javax.swing.JTextField();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        txtllegada1 = new javax.swing.JTextField();
+        txtRafaga1 = new javax.swing.JTextField();
+        jLabel22 = new javax.swing.JLabel();
+        jLabel23 = new javax.swing.JLabel();
+        jLabel24 = new javax.swing.JLabel();
+        txtllegada2 = new javax.swing.JTextField();
+        txtRafaga2 = new javax.swing.JTextField();
+        jLabel25 = new javax.swing.JLabel();
+        jLabel26 = new javax.swing.JLabel();
+        jLabel27 = new javax.swing.JLabel();
+        txtllegada3 = new javax.swing.JTextField();
+        txtRafaga3 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -383,6 +404,74 @@ static class ProcesosFCFS{
 
         FCFS.getContentPane().setLayout(null);
 
+        jLabel15.setText("FCFS");
+        FCFS.getContentPane().add(jLabel15);
+        jLabel15.setBounds(200, 10, 26, 16);
+
+        jLabel16.setText("Proceso 4:");
+        FCFS.getContentPane().add(jLabel16);
+        jLabel16.setBounds(20, 290, 80, 16);
+
+        jLabel17.setText("Rafaga:");
+        FCFS.getContentPane().add(jLabel17);
+        jLabel17.setBounds(20, 340, 130, 16);
+
+        jLabel18.setText("Tiempo de llegada:");
+        FCFS.getContentPane().add(jLabel18);
+        jLabel18.setBounds(20, 310, 130, 16);
+        FCFS.getContentPane().add(txtRafaga4);
+        txtRafaga4.setBounds(130, 340, 190, 22);
+        FCFS.getContentPane().add(txtllegada4);
+        txtllegada4.setBounds(130, 310, 190, 22);
+
+        jLabel19.setText("Proceso 1:");
+        FCFS.getContentPane().add(jLabel19);
+        jLabel19.setBounds(30, 30, 80, 16);
+
+        jLabel20.setText("Tiempo de llegada:");
+        FCFS.getContentPane().add(jLabel20);
+        jLabel20.setBounds(20, 60, 130, 16);
+
+        jLabel21.setText("Rafaga:");
+        FCFS.getContentPane().add(jLabel21);
+        jLabel21.setBounds(20, 90, 130, 16);
+        FCFS.getContentPane().add(txtllegada1);
+        txtllegada1.setBounds(130, 60, 190, 22);
+        FCFS.getContentPane().add(txtRafaga1);
+        txtRafaga1.setBounds(130, 90, 190, 22);
+
+        jLabel22.setText("Proceso 2:");
+        FCFS.getContentPane().add(jLabel22);
+        jLabel22.setBounds(20, 120, 80, 16);
+
+        jLabel23.setText("Tiempo de llegada:");
+        FCFS.getContentPane().add(jLabel23);
+        jLabel23.setBounds(20, 150, 130, 16);
+
+        jLabel24.setText("Rafaga:");
+        FCFS.getContentPane().add(jLabel24);
+        jLabel24.setBounds(20, 180, 130, 16);
+        FCFS.getContentPane().add(txtllegada2);
+        txtllegada2.setBounds(130, 150, 190, 22);
+        FCFS.getContentPane().add(txtRafaga2);
+        txtRafaga2.setBounds(130, 180, 190, 22);
+
+        jLabel25.setText("Proceso 3:");
+        FCFS.getContentPane().add(jLabel25);
+        jLabel25.setBounds(20, 210, 80, 16);
+
+        jLabel26.setText("Tiempo de llegada:");
+        FCFS.getContentPane().add(jLabel26);
+        jLabel26.setBounds(20, 230, 130, 16);
+
+        jLabel27.setText("Rafaga:");
+        FCFS.getContentPane().add(jLabel27);
+        jLabel27.setBounds(20, 260, 130, 16);
+        FCFS.getContentPane().add(txtllegada3);
+        txtllegada3.setBounds(130, 230, 190, 22);
+        FCFS.getContentPane().add(txtRafaga3);
+        txtRafaga3.setBounds(130, 260, 190, 22);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
         setPreferredSize(new java.awt.Dimension(630, 440));
@@ -558,6 +647,9 @@ actualizarMVT();
     private void btnFCFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFCFSActionPerformed
         // TODO add your handling code here:
         FCFS.setVisible(true);
+        ProcesosFCFS[] procesosfcfs = new ProcesosFCFS[4];
+        
+        
     }//GEN-LAST:event_btnFCFSActionPerformed
 
     
@@ -622,7 +714,20 @@ actualizarMVT();
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -642,6 +747,14 @@ actualizarMVT();
     private javax.swing.JScrollPane tblProcesos;
     private javax.swing.JTextArea txtBitacora;
     private javax.swing.JTextField txtProceso;
+    private javax.swing.JTextField txtRafaga1;
+    private javax.swing.JTextField txtRafaga2;
+    private javax.swing.JTextField txtRafaga3;
+    private javax.swing.JTextField txtRafaga4;
     private javax.swing.JTextField txtTamano;
+    private javax.swing.JTextField txtllegada1;
+    private javax.swing.JTextField txtllegada2;
+    private javax.swing.JTextField txtllegada3;
+    private javax.swing.JTextField txtllegada4;
     // End of variables declaration//GEN-END:variables
 }
