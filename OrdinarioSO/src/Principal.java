@@ -58,13 +58,16 @@ public class Principal extends javax.swing.JFrame {
         btnRegresarP3 = new javax.swing.JButton();
         SimulacionMVT = new javax.swing.JDialog();
         jLabel12 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtProceso = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
-        jTextField2 = new javax.swing.JTextField();
+        btnAsignar = new javax.swing.JButton();
+        btnLiberar = new javax.swing.JButton();
+        btnCompactar = new javax.swing.JButton();
+        btnReinicia = new javax.swing.JButton();
+        txtTamano = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        lblLibre = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -215,37 +218,53 @@ public class Principal extends javax.swing.JFrame {
         SimulacionMVT.setModal(true);
         SimulacionMVT.getContentPane().setLayout(null);
 
-        jLabel12.setText("jLabel12");
+        jLabel12.setText("Proceso");
         SimulacionMVT.getContentPane().add(jLabel12);
-        jLabel12.setBounds(40, 30, 45, 16);
+        jLabel12.setBounds(40, 30, 42, 16);
+        SimulacionMVT.getContentPane().add(txtProceso);
+        txtProceso.setBounds(120, 30, 64, 22);
 
-        jTextField1.setText("jTextField1");
-        SimulacionMVT.getContentPane().add(jTextField1);
-        jTextField1.setBounds(120, 30, 73, 22);
-
-        jLabel13.setText("jLabel13");
+        jLabel13.setText("Tamaño KB");
         SimulacionMVT.getContentPane().add(jLabel13);
-        jLabel13.setBounds(40, 80, 45, 16);
+        jLabel13.setBounds(40, 80, 61, 16);
 
-        jButton4.setText("jButton4");
-        SimulacionMVT.getContentPane().add(jButton4);
-        jButton4.setBounds(20, 130, 75, 23);
+        btnAsignar.setText("Asignar");
+        SimulacionMVT.getContentPane().add(btnAsignar);
+        btnAsignar.setBounds(20, 130, 72, 23);
 
-        jButton5.setText("jButton5");
-        SimulacionMVT.getContentPane().add(jButton5);
-        jButton5.setBounds(100, 130, 75, 23);
+        btnLiberar.setText("Liberar");
+        SimulacionMVT.getContentPane().add(btnLiberar);
+        btnLiberar.setBounds(100, 130, 72, 23);
 
-        jButton6.setText("jButton6");
-        SimulacionMVT.getContentPane().add(jButton6);
-        jButton6.setBounds(180, 130, 75, 23);
+        btnCompactar.setText("Compactar");
+        SimulacionMVT.getContentPane().add(btnCompactar);
+        btnCompactar.setBounds(180, 130, 88, 23);
 
-        jButton7.setText("jButton7");
-        SimulacionMVT.getContentPane().add(jButton7);
-        jButton7.setBounds(260, 130, 75, 23);
+        btnReinicia.setText("Reiniciar");
+        SimulacionMVT.getContentPane().add(btnReinicia);
+        btnReinicia.setBounds(280, 130, 80, 23);
+        SimulacionMVT.getContentPane().add(txtTamano);
+        txtTamano.setBounds(120, 80, 71, 22);
 
-        jTextField2.setText("jTextField2");
-        SimulacionMVT.getContentPane().add(jTextField2);
-        jTextField2.setBounds(110, 80, 73, 22);
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable2);
+
+        SimulacionMVT.getContentPane().add(jScrollPane2);
+        jScrollPane2.setBounds(170, 170, 290, 240);
+
+        lblLibre.setText("Memoria libre");
+        SimulacionMVT.getContentPane().add(lblLibre);
+        lblLibre.setBounds(150, 450, 100, 16);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
@@ -367,18 +386,18 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JButton Salida;
     private javax.swing.JDialog Semaforo;
     private javax.swing.JDialog SimulacionMVT;
+    private javax.swing.JButton btnAsignar;
     private javax.swing.JButton btnAuto;
+    private javax.swing.JButton btnCompactar;
+    private javax.swing.JButton btnLiberar;
     private javax.swing.JButton btnMVT;
     private javax.swing.JButton btnPaso;
     private javax.swing.JButton btnRegresarP3;
+    private javax.swing.JButton btnReinicia;
     private javax.swing.JButton btnReiniciar;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -393,14 +412,17 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JTable jTable2;
     private javax.swing.JLabel lblEstado;
+    private javax.swing.JLabel lblLibre;
     private javax.swing.JLabel lblPromedios;
     private javax.swing.JLabel lblReloj;
     private javax.swing.JPanel pnlGantt;
     private javax.swing.JScrollPane tblProcesos;
     private javax.swing.JTextArea txtBitacora;
+    private javax.swing.JTextField txtProceso;
+    private javax.swing.JTextField txtTamano;
     // End of variables declaration//GEN-END:variables
 }
