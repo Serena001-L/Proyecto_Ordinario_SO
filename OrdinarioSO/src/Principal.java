@@ -647,6 +647,7 @@ actualizarMVT();
     private void btnFCFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFCFSActionPerformed
         // TODO add your handling code here:
         FCFS.setVisible(true);
+        try{
         ProcesosFCFS[] procesosfcfs = new ProcesosFCFS[4];
         
         procesosfcfs[0] = new ProcesosFCFS(
@@ -664,6 +665,9 @@ actualizarMVT();
         procesosfcfs[3] = new ProcesosFCFS(
         "P4", Integer.parseInt(txtllegada4.getText().trim()), Integer.parseInt(txtRafaga4.getText().trim())
         );
+        } catch(NumberFormatException ex){
+            JOptionPane.showMessageDialog(this,"Escribe solo los numeros enteros para calidar la llegada y la rafaga de los procesos", "Datos invalidos", JOptionPane.ERROR_MESSAGE);
+        }
         
     }//GEN-LAST:event_btnFCFSActionPerformed
 
