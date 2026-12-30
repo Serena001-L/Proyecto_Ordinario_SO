@@ -56,6 +56,15 @@ public class Principal extends javax.swing.JFrame {
         Parcial3 = new javax.swing.JDialog();
         btnMVT = new javax.swing.JButton();
         btnRegresarP3 = new javax.swing.JButton();
+        SimulacionMVT = new javax.swing.JDialog();
+        jLabel12 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        jTextField2 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -202,6 +211,42 @@ public class Principal extends javax.swing.JFrame {
         Parcial3.getContentPane().add(btnRegresarP3);
         btnRegresarP3.setBounds(90, 240, 120, 23);
 
+        SimulacionMVT.setTitle("Simulación MVT");
+        SimulacionMVT.setModal(true);
+        SimulacionMVT.getContentPane().setLayout(null);
+
+        jLabel12.setText("jLabel12");
+        SimulacionMVT.getContentPane().add(jLabel12);
+        jLabel12.setBounds(40, 30, 45, 16);
+
+        jTextField1.setText("jTextField1");
+        SimulacionMVT.getContentPane().add(jTextField1);
+        jTextField1.setBounds(120, 30, 73, 22);
+
+        jLabel13.setText("jLabel13");
+        SimulacionMVT.getContentPane().add(jLabel13);
+        jLabel13.setBounds(40, 80, 45, 16);
+
+        jButton4.setText("jButton4");
+        SimulacionMVT.getContentPane().add(jButton4);
+        jButton4.setBounds(20, 130, 75, 23);
+
+        jButton5.setText("jButton5");
+        SimulacionMVT.getContentPane().add(jButton5);
+        jButton5.setBounds(100, 130, 75, 23);
+
+        jButton6.setText("jButton6");
+        SimulacionMVT.getContentPane().add(jButton6);
+        jButton6.setBounds(180, 130, 75, 23);
+
+        jButton7.setText("jButton7");
+        SimulacionMVT.getContentPane().add(jButton7);
+        jButton7.setBounds(260, 130, 75, 23);
+
+        jTextField2.setText("jTextField2");
+        SimulacionMVT.getContentPane().add(jTextField2);
+        jTextField2.setBounds(110, 80, 73, 22);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
         setPreferredSize(new java.awt.Dimension(630, 440));
@@ -321,6 +366,7 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JDialog SJF;
     private javax.swing.JButton Salida;
     private javax.swing.JDialog Semaforo;
+    private javax.swing.JDialog SimulacionMVT;
     private javax.swing.JButton btnAuto;
     private javax.swing.JButton btnMVT;
     private javax.swing.JButton btnPaso;
@@ -329,9 +375,15 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -342,6 +394,8 @@ int opcion = JOptionPane.showConfirmDialog(null,"¿Estás seguro de salir?","Con
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextField2;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblPromedios;
     private javax.swing.JLabel lblReloj;
