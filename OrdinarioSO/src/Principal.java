@@ -1,5 +1,7 @@
 
 import javax.swing.JOptionPane;
+import java.util.Arrays;
+import java.util.Comparator;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -56,6 +58,23 @@ private void actualizarMVT() {
     }
     tblMemoria.setModel(m);
     lblLibre.setText("Memoria libre: " + libre + " KB");
+}
+
+//BLOQUE DE FCFS//
+static class ProcesosFCFS{
+    String idFCFS;
+    int llegadaFCFS;
+    int rafagaFCFS;
+    int inicioFCFS;
+    int finFCFS;
+    int retornoFCFS;
+    int esperaFCSF;
+    
+    ProcesosFCFS(String idFCFS, int llegadaFCFS, int rafagaFCFS){
+        this.idFCFS = idFCFS;
+        this.llegadaFCFS = llegadaFCFS;
+        this.rafagaFCFS = rafagaFCFS;
+    }
 }
 
     /**
@@ -541,6 +560,7 @@ actualizarMVT();
         FCFS.setVisible(true);
     }//GEN-LAST:event_btnFCFSActionPerformed
 
+    
     /**
      * @param args the command line arguments
      */
