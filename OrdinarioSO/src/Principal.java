@@ -360,9 +360,9 @@ private void actualizarMVT() {
         getContentPane().add(jLabel6);
         jLabel6.setBounds(180, 250, 180, 16);
 
-        jLabel7.setText("Arturo Manuel");
+        jLabel7.setText("Diego Arturo  Martinez Manuel");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(180, 280, 100, 16);
+        jLabel7.setBounds(180, 280, 180, 16);
 
         Inicio.setText("INICIAR");
         Inicio.addActionListener(new java.awt.event.ActionListener() {
