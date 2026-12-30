@@ -150,6 +150,10 @@ static class ProcesosFCFS{
         jLabel27 = new javax.swing.JLabel();
         txtllegada3 = new javax.swing.JTextField();
         txtRafaga3 = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtResultado = new javax.swing.JTextArea();
+        jLabel28 = new javax.swing.JLabel();
+        btnCalcularFCFS = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -472,6 +476,26 @@ static class ProcesosFCFS{
         FCFS.getContentPane().add(txtRafaga3);
         txtRafaga3.setBounds(130, 260, 190, 22);
 
+        txtResultado.setColumns(20);
+        txtResultado.setRows(5);
+        jScrollPane2.setViewportView(txtResultado);
+
+        FCFS.getContentPane().add(jScrollPane2);
+        jScrollPane2.setBounds(334, 150, 280, 130);
+
+        jLabel28.setText("Resultado:");
+        FCFS.getContentPane().add(jLabel28);
+        jLabel28.setBounds(380, 120, 55, 16);
+
+        btnCalcularFCFS.setText("Calcular");
+        btnCalcularFCFS.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCalcularFCFSActionPerformed(evt);
+            }
+        });
+        FCFS.getContentPane().add(btnCalcularFCFS);
+        btnCalcularFCFS.setBounds(450, 300, 75, 23);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
         setPreferredSize(new java.awt.Dimension(630, 440));
@@ -641,13 +665,24 @@ actualizarMVT();
 
     private void btnParcial2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnParcial2ActionPerformed
         // TODO add your handling code here:
+        Parcial2.setModal(true);
+        Parcial2.setSize(500, 550);
+        Parcial2.setLocationRelativeTo(Menu);
         Parcial2.setVisible(true);
     }//GEN-LAST:event_btnParcial2ActionPerformed
 
     private void btnFCFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFCFSActionPerformed
         // TODO add your handling code here:
+        FCFS.setModal(true);
+        FCFS.setSize(660, 440);
+        FCFS.setLocationRelativeTo(Parcial2);
         FCFS.setVisible(true);
-        try{
+        
+    }//GEN-LAST:event_btnFCFSActionPerformed
+
+    private void btnCalcularFCFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalcularFCFSActionPerformed
+        // TODO add your handling code here:
+         try{
         ProcesosFCFS[] procesosfcfs = new ProcesosFCFS[4];
         
         procesosfcfs[0] = new ProcesosFCFS(
@@ -667,13 +702,14 @@ actualizarMVT();
         );
         
          calcularFCFS(procesosfcfs);
+          mostrarResultados(procesosfcfs);
          
         
         } catch(NumberFormatException ex){
             JOptionPane.showMessageDialog(this,"Escribe solo los numeros enteros para calidar la llegada y la rafaga de los procesos", "Datos invalidos", JOptionPane.ERROR_MESSAGE);
         }
         
-    }//GEN-LAST:event_btnFCFSActionPerformed
+    }//GEN-LAST:event_btnCalcularFCFSActionPerformed
 
     public void calcularFCFS(ProcesosFCFS[]  procesosfcfs){
         Arrays.sort( procesosfcfs, Comparator.comparingInt((ProcesosFCFS p) -> p.llegadaFCFS).thenComparing(p -> p.idFCFS));
@@ -691,6 +727,28 @@ actualizarMVT();
             tiempoActual = p.finFCFS;
         }
     }
+  public void mostrarResultados(ProcesosFCFS[] procesos) {
+    StringBuilder sb = new StringBuilder();
+    double sumaRetorno = 0;
+    double sumaEspera = 0;
+
+    sb.append(String.format("%-4s %-8s %-8s %-8s %-8s %-8s %-8s%n",
+            "ID", "Llegada", "Rafaga", "Inicio", "Fin", "Retorno", "Espera"));
+
+    for (ProcesosFCFS p : procesos) {
+        sb.append(String.format("%-4s %-8d %-8d %-8d %-8d %-8d %-8d%n",
+                p.idFCFS, p.llegadaFCFS, p.rafagaFCFS,
+                p.inicioFCFS, p.finFCFS, p.retornoFCFS, p.esperaFCSF));
+        sumaRetorno += p.retornoFCFS;
+        sumaEspera += p.esperaFCSF;
+    }
+
+    sb.append(String.format("%nPromedio Retorno: %.2f%n", sumaRetorno / procesos.length));
+    sb.append(String.format("Promedio Espera:  %.2f%n", sumaEspera / procesos.length));
+
+    txtResultado.setText(sb.toString());
+}  
+    
     
     /**
      * @param args the command line arguments
@@ -734,6 +792,7 @@ actualizarMVT();
     private javax.swing.JDialog Semaforo;
     private javax.swing.JButton btnAsignar;
     private javax.swing.JButton btnAuto;
+    private javax.swing.JButton btnCalcularFCFS;
     private javax.swing.JButton btnCompactar;
     private javax.swing.JButton btnFCFS;
     private javax.swing.JButton btnLiberar;
@@ -767,6 +826,7 @@ actualizarMVT();
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -775,6 +835,7 @@ actualizarMVT();
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblLibre;
@@ -790,6 +851,7 @@ actualizarMVT();
     private javax.swing.JTextField txtRafaga2;
     private javax.swing.JTextField txtRafaga3;
     private javax.swing.JTextField txtRafaga4;
+    private javax.swing.JTextArea txtResultado;
     private javax.swing.JTextField txtTamano;
     private javax.swing.JTextField txtllegada1;
     private javax.swing.JTextField txtllegada2;
