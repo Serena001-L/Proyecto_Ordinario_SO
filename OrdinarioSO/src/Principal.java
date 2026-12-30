@@ -70,7 +70,7 @@ private void actualizarMVT() {
         Menu = new javax.swing.JDialog();
         jLabel8 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnParcial2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         Salida = new javax.swing.JButton();
         SJF = new javax.swing.JDialog();
@@ -104,6 +104,7 @@ private void actualizarMVT() {
         scrMemoria = new javax.swing.JScrollPane();
         tblMemoria = new javax.swing.JTable();
         lblLibre = new javax.swing.JLabel();
+        Parcial2 = new javax.swing.JDialog();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -134,10 +135,15 @@ private void actualizarMVT() {
         Menu.getContentPane().add(jButton1);
         jButton1.setBounds(150, 180, 290, 60);
 
-        jButton2.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
-        jButton2.setText("Parcial 2");
-        Menu.getContentPane().add(jButton2);
-        jButton2.setBounds(150, 250, 290, 60);
+        btnParcial2.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
+        btnParcial2.setText("Parcial 2");
+        btnParcial2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnParcial2ActionPerformed(evt);
+            }
+        });
+        Menu.getContentPane().add(btnParcial2);
+        btnParcial2.setBounds(150, 250, 290, 60);
 
         jButton3.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         jButton3.setText("Parcial 3");
@@ -494,6 +500,11 @@ actualizarMVT();
 
     }//GEN-LAST:event_btnReiniciaActionPerformed
 
+    private void btnParcial2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnParcial2ActionPerformed
+        // TODO add your handling code here:
+        Parcial2.setVisible(true);
+    }//GEN-LAST:event_btnParcial2ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -528,6 +539,7 @@ actualizarMVT();
     private javax.swing.JButton Inicio;
     private javax.swing.JDialog MVT;
     private javax.swing.JDialog Menu;
+    private javax.swing.JDialog Parcial2;
     private javax.swing.JDialog Parcial3;
     private javax.swing.JDialog SJF;
     private javax.swing.JButton Salida;
@@ -537,12 +549,12 @@ actualizarMVT();
     private javax.swing.JButton btnCompactar;
     private javax.swing.JButton btnLiberar;
     private javax.swing.JButton btnMVT;
+    private javax.swing.JButton btnParcial2;
     private javax.swing.JButton btnPaso;
     private javax.swing.JButton btnRegresarP3;
     private javax.swing.JButton btnReinicia;
     private javax.swing.JButton btnReiniciar;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
