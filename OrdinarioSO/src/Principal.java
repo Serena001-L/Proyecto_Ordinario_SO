@@ -261,13 +261,13 @@ private void actualizarMVT() {
 
         jLabel12.setText("Proceso");
         MVT.getContentPane().add(jLabel12);
-        jLabel12.setBounds(40, 30, 42, 16);
+        jLabel12.setBounds(40, 30, 60, 16);
         MVT.getContentPane().add(txtProceso);
-        txtProceso.setBounds(120, 30, 64, 22);
+        txtProceso.setBounds(130, 30, 120, 22);
 
         jLabel13.setText("Tamaño KB");
         MVT.getContentPane().add(jLabel13);
-        jLabel13.setBounds(40, 80, 61, 16);
+        jLabel13.setBounds(40, 80, 80, 16);
 
         btnAsignar.setText("Asignar");
         btnAsignar.addActionListener(new java.awt.event.ActionListener() {
@@ -305,7 +305,7 @@ private void actualizarMVT() {
         MVT.getContentPane().add(btnReinicia);
         btnReinicia.setBounds(280, 130, 80, 23);
         MVT.getContentPane().add(txtTamano);
-        txtTamano.setBounds(120, 80, 71, 22);
+        txtTamano.setBounds(130, 80, 110, 22);
 
         tblMemoria.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -321,11 +321,11 @@ private void actualizarMVT() {
         scrMemoria.setViewportView(tblMemoria);
 
         MVT.getContentPane().add(scrMemoria);
-        scrMemoria.setBounds(170, 170, 290, 240);
+        scrMemoria.setBounds(130, 170, 340, 260);
 
         lblLibre.setText("Memoria libre");
         MVT.getContentPane().add(lblLibre);
-        lblLibre.setBounds(150, 450, 100, 16);
+        lblLibre.setBounds(60, 440, 150, 40);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
