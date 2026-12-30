@@ -244,7 +244,7 @@ private void actualizarMVT() {
             }
         });
         Parcial3.getContentPane().add(btnMVT);
-        btnMVT.setBounds(30, 50, 150, 23);
+        btnMVT.setBounds(10, 40, 150, 23);
 
         btnRegresarP3.setText("Regresar");
         btnRegresarP3.addActionListener(new java.awt.event.ActionListener() {
@@ -253,13 +253,13 @@ private void actualizarMVT() {
             }
         });
         Parcial3.getContentPane().add(btnRegresarP3);
-        btnRegresarP3.setBounds(90, 240, 120, 23);
+        btnRegresarP3.setBounds(20, 260, 80, 23);
 
         MVT.setTitle("Simulación MVT");
         MVT.setModal(true);
         MVT.getContentPane().setLayout(null);
 
-        jLabel12.setText("Proceso");
+        jLabel12.setText("Proceso:");
         MVT.getContentPane().add(jLabel12);
         jLabel12.setBounds(40, 30, 60, 16);
         MVT.getContentPane().add(txtProceso);
