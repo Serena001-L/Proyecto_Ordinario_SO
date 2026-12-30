@@ -265,7 +265,7 @@ private void actualizarMVT() {
         MVT.getContentPane().add(txtProceso);
         txtProceso.setBounds(130, 30, 120, 22);
 
-        jLabel13.setText("Tamaño KB");
+        jLabel13.setText("Tamaño KB:");
         MVT.getContentPane().add(jLabel13);
         jLabel13.setBounds(40, 80, 80, 16);
 
