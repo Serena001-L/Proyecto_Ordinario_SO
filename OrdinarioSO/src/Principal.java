@@ -16,11 +16,47 @@ public class Principal extends javax.swing.JFrame {
     /**
      * Creates new form Principal
      */
-    public Principal() {
-        initComponents();
-        Menu.setLocationRelativeTo(this);
+    private final java.util.ArrayList<String> nombres = new java.util.ArrayList<>();
+private final java.util.ArrayList<Integer> tamanos = new java.util.ArrayList<>();
 
+public Principal() {
+    initComponents();
+    Menu.setLocationRelativeTo(this);
+    reiniciarMemoria();
+}
+
+private void reiniciarMemoria() {
+    nombres.clear();
+    tamanos.clear();
+    nombres.add("SO");
+    tamanos.add(200);
+    nombres.add(null);
+    tamanos.add(800);
+}
+
+private int buscar(String nombre) {
+    for (int i = 0; i < nombres.size(); i++) {
+        if (nombre.equalsIgnoreCase(nombres.get(i))) return i;
     }
+    return -1;
+}
+
+private void actualizarMVT() {
+    javax.swing.table.DefaultTableModel m = new javax.swing.table.DefaultTableModel(
+            new String[]{"Proceso", "Inicio", "Fin", "Tamaño (KB)", "Estado"}, 0);
+    int inicio = 0;
+    int libre = 0;
+    for (int i = 0; i < nombres.size(); i++) {
+        boolean hueco = nombres.get(i) == null;
+        int tam = tamanos.get(i);
+        m.addRow(new Object[]{hueco ? "---" : nombres.get(i), inicio,
+            inicio + tam - 1, tam, hueco ? "Libre" : "Ocupado"});
+        inicio += tam;
+        if (hueco) libre += tam;
+    }
+    tblMemoria.setModel(m);
+    lblLibre.setText("Memoria libre: " + libre + " KB");
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -56,7 +92,7 @@ public class Principal extends javax.swing.JFrame {
         Parcial3 = new javax.swing.JDialog();
         btnMVT = new javax.swing.JButton();
         btnRegresarP3 = new javax.swing.JButton();
-        SimulacionMVT = new javax.swing.JDialog();
+        MVT = new javax.swing.JDialog();
         jLabel12 = new javax.swing.JLabel();
         txtProceso = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
@@ -219,18 +255,18 @@ public class Principal extends javax.swing.JFrame {
         Parcial3.getContentPane().add(btnRegresarP3);
         btnRegresarP3.setBounds(90, 240, 120, 23);
 
-        SimulacionMVT.setTitle("Simulación MVT");
-        SimulacionMVT.setModal(true);
-        SimulacionMVT.getContentPane().setLayout(null);
+        MVT.setTitle("Simulación MVT");
+        MVT.setModal(true);
+        MVT.getContentPane().setLayout(null);
 
         jLabel12.setText("Proceso");
-        SimulacionMVT.getContentPane().add(jLabel12);
+        MVT.getContentPane().add(jLabel12);
         jLabel12.setBounds(40, 30, 42, 16);
-        SimulacionMVT.getContentPane().add(txtProceso);
+        MVT.getContentPane().add(txtProceso);
         txtProceso.setBounds(120, 30, 64, 22);
 
         jLabel13.setText("Tamaño KB");
-        SimulacionMVT.getContentPane().add(jLabel13);
+        MVT.getContentPane().add(jLabel13);
         jLabel13.setBounds(40, 80, 61, 16);
 
         btnAsignar.setText("Asignar");
@@ -239,7 +275,7 @@ public class Principal extends javax.swing.JFrame {
                 btnAsignarActionPerformed(evt);
             }
         });
-        SimulacionMVT.getContentPane().add(btnAsignar);
+        MVT.getContentPane().add(btnAsignar);
         btnAsignar.setBounds(20, 130, 72, 23);
 
         btnLiberar.setText("Liberar");
@@ -248,7 +284,7 @@ public class Principal extends javax.swing.JFrame {
                 btnLiberarActionPerformed(evt);
             }
         });
-        SimulacionMVT.getContentPane().add(btnLiberar);
+        MVT.getContentPane().add(btnLiberar);
         btnLiberar.setBounds(100, 130, 72, 23);
 
         btnCompactar.setText("Compactar");
@@ -257,7 +293,7 @@ public class Principal extends javax.swing.JFrame {
                 btnCompactarActionPerformed(evt);
             }
         });
-        SimulacionMVT.getContentPane().add(btnCompactar);
+        MVT.getContentPane().add(btnCompactar);
         btnCompactar.setBounds(180, 130, 88, 23);
 
         btnReinicia.setText("Reiniciar");
@@ -266,9 +302,9 @@ public class Principal extends javax.swing.JFrame {
                 btnReiniciaActionPerformed(evt);
             }
         });
-        SimulacionMVT.getContentPane().add(btnReinicia);
+        MVT.getContentPane().add(btnReinicia);
         btnReinicia.setBounds(280, 130, 80, 23);
-        SimulacionMVT.getContentPane().add(txtTamano);
+        MVT.getContentPane().add(txtTamano);
         txtTamano.setBounds(120, 80, 71, 22);
 
         tblMemoria.setModel(new javax.swing.table.DefaultTableModel(
@@ -284,11 +320,11 @@ public class Principal extends javax.swing.JFrame {
         ));
         scrMemoria.setViewportView(tblMemoria);
 
-        SimulacionMVT.getContentPane().add(scrMemoria);
+        MVT.getContentPane().add(scrMemoria);
         scrMemoria.setBounds(170, 170, 290, 240);
 
         lblLibre.setText("Memoria libre");
-        SimulacionMVT.getContentPane().add(lblLibre);
+        MVT.getContentPane().add(lblLibre);
         lblLibre.setBounds(150, 450, 100, 16);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -453,8 +489,8 @@ actualizarMVT();
     private void btnReiniciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReiniciaActionPerformed
         // TODO add your handling code here:
         
-        reiniciaMemoria();
-actualizaMVT();
+        reiniciarMemoria();
+actualizarMVT();
 
     }//GEN-LAST:event_btnReiniciaActionPerformed
 
@@ -490,12 +526,12 @@ actualizaMVT();
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Inicio;
+    private javax.swing.JDialog MVT;
     private javax.swing.JDialog Menu;
     private javax.swing.JDialog Parcial3;
     private javax.swing.JDialog SJF;
     private javax.swing.JButton Salida;
     private javax.swing.JDialog Semaforo;
-    private javax.swing.JDialog SimulacionMVT;
     private javax.swing.JButton btnAsignar;
     private javax.swing.JButton btnAuto;
     private javax.swing.JButton btnCompactar;
