@@ -665,12 +665,32 @@ actualizarMVT();
         procesosfcfs[3] = new ProcesosFCFS(
         "P4", Integer.parseInt(txtllegada4.getText().trim()), Integer.parseInt(txtRafaga4.getText().trim())
         );
+        
+         calcularFCFS(procesosfcfs);
+         
+        
         } catch(NumberFormatException ex){
             JOptionPane.showMessageDialog(this,"Escribe solo los numeros enteros para calidar la llegada y la rafaga de los procesos", "Datos invalidos", JOptionPane.ERROR_MESSAGE);
         }
         
     }//GEN-LAST:event_btnFCFSActionPerformed
 
+    public void calcularFCFS(ProcesosFCFS[]  procesosfcfs){
+        Arrays.sort( procesosfcfs, Comparator.comparingInt((ProcesosFCFS p) -> p.llegadaFCFS).thenComparing(p -> p.idFCFS));
+        
+        int tiempoActual=0;
+        for(ProcesosFCFS p :  procesosfcfs){
+            if(tiempoActual < p.llegadaFCFS){
+                tiempoActual = p.llegadaFCFS;
+            }
+            
+            p.inicioFCFS=tiempoActual;
+            p.finFCFS=p.inicioFCFS + p.rafagaFCFS;
+            p.retornoFCFS=p.finFCFS - p.llegadaFCFS;
+            p.esperaFCSF = p.retornoFCFS - p.rafagaFCFS;
+            tiempoActual = p.finFCFS;
+        }
+    }
     
     /**
      * @param args the command line arguments
