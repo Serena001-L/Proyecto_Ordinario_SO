@@ -237,14 +237,14 @@ private void actualizarMVT() {
         Parcial3.setModal(true);
         Parcial3.getContentPane().setLayout(null);
 
-        btnMVT.setText("MVT");
+        btnMVT.setText("Simulación MVT");
         btnMVT.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnMVTActionPerformed(evt);
             }
         });
         Parcial3.getContentPane().add(btnMVT);
-        btnMVT.setBounds(40, 70, 72, 23);
+        btnMVT.setBounds(30, 50, 150, 23);
 
         btnRegresarP3.setText("Regresar");
         btnRegresarP3.addActionListener(new java.awt.event.ActionListener() {
