@@ -24,6 +24,7 @@ private final java.util.ArrayList<Integer> tamanos = new java.util.ArrayList<>()
 public Principal() {
     initComponents();
     Menu.setLocationRelativeTo(this);
+    RR.setLocationRelativeTo(this);
     reiniciarMemoria();
 }
 
@@ -74,6 +75,60 @@ static class ProcesosFCFS{
         this.idFCFS = idFCFS;
         this.llegadaFCFS = llegadaFCFS;
         this.rafagaFCFS = rafagaFCFS;
+    }
+}
+  public class RoundRobin {
+
+    public static void ejecutarRoundRobin() {
+        final int N = 3;
+        int[] rafaga = {24, 3, 3};
+        int[] restante = new int[N];
+        int[] espera = new int[N];
+        int[] retorno = new int[N];
+        int quantum = 4;
+        int tiempo = 0;
+        int terminados = 0;
+
+        for (int i = 0; i < N; i++) {
+            restante[i] = rafaga[i];
+        }
+
+        System.out.printf("Quantum = %d ms%n%n", quantum);
+        System.out.println("Diagrama de ejecucion:");
+
+        while (terminados < N) {
+            for (int i = 0; i < N; i++) {
+                if (restante[i] > 0) {
+                    int ejecucion = Math.min(restante[i], quantum);
+                    System.out.printf("  t=%2d -> t=%2d : P%d%n", tiempo, tiempo + ejecucion, i + 1);
+
+                    tiempo += ejecucion;
+                    restante[i] -= ejecucion;
+
+                    if (restante[i] == 0) {
+                        retorno[i] = tiempo;
+                        espera[i] = retorno[i] - rafaga[i];
+                        terminados++;
+                    }
+                }
+            }
+        }
+
+        double totalEspera = 0;
+        double totalRetorno = 0;
+        System.out.printf("%n%-9s %-8s %-8s %-8s%n", "Proceso", "Rafaga", "Espera", "Retorno");
+        for (int i = 0; i < N; i++) {
+            System.out.printf("P%-8d %-8d %-8d %-8d%n", i + 1, rafaga[i], espera[i], retorno[i]);
+            totalEspera += espera[i];
+            totalRetorno += retorno[i];
+        }
+
+        System.out.printf("%nEspera promedio:  %.2f ms%n", totalEspera / N);
+        System.out.printf("Retorno promedio: %.2f ms%n", totalRetorno / N);
+    }
+
+    public static void main(String[] args) {
+        ejecutarRoundRobin();
     }
 }
 //----//
@@ -154,6 +209,8 @@ static class ProcesosFCFS{
         txtResultado = new javax.swing.JTextArea();
         jLabel28 = new javax.swing.JLabel();
         btnCalcularFCFS = new javax.swing.JButton();
+        RR = new javax.swing.JDialog();
+        jLabel29 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -286,7 +343,7 @@ static class ProcesosFCFS{
 
         jLabel11.setText("jLabel11");
         Semaforo.getContentPane().add(jLabel11);
-        jLabel11.setBounds(140, 190, 200, 16);
+        jLabel11.setBounds(140, 190, 200, 17);
 
         Parcial3.setTitle("Parcial 3");
         Parcial3.setModal(true);
@@ -316,13 +373,13 @@ static class ProcesosFCFS{
 
         jLabel12.setText("Proceso:");
         MVT.getContentPane().add(jLabel12);
-        jLabel12.setBounds(40, 30, 60, 16);
+        jLabel12.setBounds(40, 30, 60, 17);
         MVT.getContentPane().add(txtProceso);
-        txtProceso.setBounds(130, 30, 120, 22);
+        txtProceso.setBounds(130, 30, 120, 23);
 
         jLabel13.setText("Tamaño KB:");
         MVT.getContentPane().add(jLabel13);
-        jLabel13.setBounds(40, 80, 80, 16);
+        jLabel13.setBounds(40, 80, 80, 17);
 
         btnAsignar.setText("Asignar");
         btnAsignar.addActionListener(new java.awt.event.ActionListener() {
@@ -331,7 +388,7 @@ static class ProcesosFCFS{
             }
         });
         MVT.getContentPane().add(btnAsignar);
-        btnAsignar.setBounds(80, 130, 72, 23);
+        btnAsignar.setBounds(80, 130, 78, 23);
 
         btnLiberar.setText("Liberar");
         btnLiberar.addActionListener(new java.awt.event.ActionListener() {
@@ -340,7 +397,7 @@ static class ProcesosFCFS{
             }
         });
         MVT.getContentPane().add(btnLiberar);
-        btnLiberar.setBounds(210, 130, 72, 23);
+        btnLiberar.setBounds(210, 130, 74, 23);
 
         btnCompactar.setText("Compactar");
         btnCompactar.addActionListener(new java.awt.event.ActionListener() {
@@ -360,7 +417,7 @@ static class ProcesosFCFS{
         MVT.getContentPane().add(btnReinicia);
         btnReinicia.setBounds(450, 130, 80, 23);
         MVT.getContentPane().add(txtTamano);
-        txtTamano.setBounds(130, 80, 110, 22);
+        txtTamano.setBounds(130, 80, 110, 23);
 
         tblMemoria.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -390,6 +447,11 @@ static class ProcesosFCFS{
         jLabel14.setBounds(190, 10, 170, 30);
 
         btnRR.setText("RR");
+        btnRR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRRActionPerformed(evt);
+            }
+        });
         Parcial2.getContentPane().add(btnRR);
         btnRR.setBounds(100, 210, 280, 50);
 
@@ -410,71 +472,71 @@ static class ProcesosFCFS{
 
         jLabel15.setText("FCFS");
         FCFS.getContentPane().add(jLabel15);
-        jLabel15.setBounds(200, 10, 26, 16);
+        jLabel15.setBounds(200, 10, 32, 17);
 
         jLabel16.setText("Proceso 4:");
         FCFS.getContentPane().add(jLabel16);
-        jLabel16.setBounds(20, 290, 80, 16);
+        jLabel16.setBounds(20, 290, 80, 17);
 
         jLabel17.setText("Rafaga:");
         FCFS.getContentPane().add(jLabel17);
-        jLabel17.setBounds(20, 340, 130, 16);
+        jLabel17.setBounds(20, 340, 130, 17);
 
         jLabel18.setText("Tiempo de llegada:");
         FCFS.getContentPane().add(jLabel18);
-        jLabel18.setBounds(20, 310, 130, 16);
+        jLabel18.setBounds(20, 310, 130, 17);
         FCFS.getContentPane().add(txtRafaga4);
-        txtRafaga4.setBounds(130, 340, 190, 22);
+        txtRafaga4.setBounds(130, 340, 190, 23);
         FCFS.getContentPane().add(txtllegada4);
-        txtllegada4.setBounds(130, 310, 190, 22);
+        txtllegada4.setBounds(130, 310, 190, 23);
 
         jLabel19.setText("Proceso 1:");
         FCFS.getContentPane().add(jLabel19);
-        jLabel19.setBounds(30, 30, 80, 16);
+        jLabel19.setBounds(30, 30, 80, 17);
 
         jLabel20.setText("Tiempo de llegada:");
         FCFS.getContentPane().add(jLabel20);
-        jLabel20.setBounds(20, 60, 130, 16);
+        jLabel20.setBounds(20, 60, 130, 17);
 
         jLabel21.setText("Rafaga:");
         FCFS.getContentPane().add(jLabel21);
-        jLabel21.setBounds(20, 90, 130, 16);
+        jLabel21.setBounds(20, 90, 130, 17);
         FCFS.getContentPane().add(txtllegada1);
-        txtllegada1.setBounds(130, 60, 190, 22);
+        txtllegada1.setBounds(130, 60, 190, 23);
         FCFS.getContentPane().add(txtRafaga1);
-        txtRafaga1.setBounds(130, 90, 190, 22);
+        txtRafaga1.setBounds(130, 90, 190, 23);
 
         jLabel22.setText("Proceso 2:");
         FCFS.getContentPane().add(jLabel22);
-        jLabel22.setBounds(20, 120, 80, 16);
+        jLabel22.setBounds(20, 120, 80, 17);
 
         jLabel23.setText("Tiempo de llegada:");
         FCFS.getContentPane().add(jLabel23);
-        jLabel23.setBounds(20, 150, 130, 16);
+        jLabel23.setBounds(20, 150, 130, 17);
 
         jLabel24.setText("Rafaga:");
         FCFS.getContentPane().add(jLabel24);
-        jLabel24.setBounds(20, 180, 130, 16);
+        jLabel24.setBounds(20, 180, 130, 17);
         FCFS.getContentPane().add(txtllegada2);
-        txtllegada2.setBounds(130, 150, 190, 22);
+        txtllegada2.setBounds(130, 150, 190, 23);
         FCFS.getContentPane().add(txtRafaga2);
-        txtRafaga2.setBounds(130, 180, 190, 22);
+        txtRafaga2.setBounds(130, 180, 190, 23);
 
         jLabel25.setText("Proceso 3:");
         FCFS.getContentPane().add(jLabel25);
-        jLabel25.setBounds(20, 210, 80, 16);
+        jLabel25.setBounds(20, 210, 80, 17);
 
         jLabel26.setText("Tiempo de llegada:");
         FCFS.getContentPane().add(jLabel26);
-        jLabel26.setBounds(20, 230, 130, 16);
+        jLabel26.setBounds(20, 230, 130, 17);
 
         jLabel27.setText("Rafaga:");
         FCFS.getContentPane().add(jLabel27);
-        jLabel27.setBounds(20, 260, 130, 16);
+        jLabel27.setBounds(20, 260, 130, 17);
         FCFS.getContentPane().add(txtllegada3);
-        txtllegada3.setBounds(130, 230, 190, 22);
+        txtllegada3.setBounds(130, 230, 190, 23);
         FCFS.getContentPane().add(txtRafaga3);
-        txtRafaga3.setBounds(130, 260, 190, 22);
+        txtRafaga3.setBounds(130, 260, 190, 23);
 
         txtResultado.setColumns(20);
         txtResultado.setRows(5);
@@ -485,7 +547,7 @@ static class ProcesosFCFS{
 
         jLabel28.setText("Resultado:");
         FCFS.getContentPane().add(jLabel28);
-        jLabel28.setBounds(380, 120, 55, 16);
+        jLabel28.setBounds(380, 120, 67, 17);
 
         btnCalcularFCFS.setText("Calcular");
         btnCalcularFCFS.addActionListener(new java.awt.event.ActionListener() {
@@ -495,6 +557,16 @@ static class ProcesosFCFS{
         });
         FCFS.getContentPane().add(btnCalcularFCFS);
         btnCalcularFCFS.setBounds(450, 300, 75, 23);
+
+        RR.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        RR.setPreferredSize(new java.awt.Dimension(400, 400));
+        RR.setSize(new java.awt.Dimension(400, 400));
+        RR.getContentPane().setLayout(null);
+
+        jLabel29.setFont(new java.awt.Font("sansserif", 1, 18)); // NOI18N
+        jLabel29.setText("Round Robin");
+        RR.getContentPane().add(jLabel29);
+        jLabel29.setBounds(110, 20, 150, 22);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(500, 500));
@@ -519,19 +591,19 @@ static class ProcesosFCFS{
 
         jLabel4.setText("- JIMENEZ JIMENEZ VERÓNICA ANDREA");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(170, 170, 290, 16);
+        jLabel4.setBounds(170, 170, 290, 17);
 
         jLabel5.setText("- DÍAZ GONZALEZ ANDREA BELÉN");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(170, 210, 280, 16);
+        jLabel5.setBounds(170, 210, 280, 17);
 
         jLabel6.setText("- IRVIN");
         getContentPane().add(jLabel6);
-        jLabel6.setBounds(180, 250, 180, 16);
+        jLabel6.setBounds(180, 250, 180, 17);
 
         jLabel7.setText("Diego Arturo  Martinez Manuel");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(180, 280, 180, 16);
+        jLabel7.setBounds(180, 280, 180, 17);
 
         Inicio.setText("INICIAR");
         Inicio.addActionListener(new java.awt.event.ActionListener() {
@@ -711,6 +783,78 @@ actualizarMVT();
         
     }//GEN-LAST:event_btnCalcularFCFSActionPerformed
 
+    private void btnRRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRRActionPerformed
+       int n = 3; // número de procesos
+    int[] rafaga = {24, 3, 3}; // tiempo de CPU (P1=24, P2=3, P3=3)
+    int[] restante = new int[n];
+    int[] espera = new int[n];
+    int[] retorno = new int[n];
+    int quantum = 4;
+    int tiempo = 0;
+    int terminados = 0;
+
+    for (int i = 0; i < n; i++) {
+        restante[i] = rafaga[i];
+        espera[i] = 0;
+        retorno[i] = 0;
+    }
+
+    StringBuilder salida = new StringBuilder();
+    salida.append(String.format("Quantum = %d ms\n\n", quantum));
+    salida.append("Diagrama de ejecucion:\n");
+
+    while (terminados < n) {
+        for (int i = 0; i < n; i++) {
+            if (restante[i] > 0) {
+                int ejecucion = Math.min(restante[i], quantum);
+
+                salida.append(String.format("  t=%2d -> t=%2d : P%d\n",
+                        tiempo, tiempo + ejecucion, i + 1));
+
+                tiempo += ejecucion;
+                restante[i] -= ejecucion;
+
+                if (restante[i] == 0) {
+                    retorno[i] = tiempo;
+                    espera[i] = retorno[i] - rafaga[i];
+                    terminados++;
+                }
+            }
+        }
+    }
+
+    // Resultados
+    float totalEspera = 0, totalRetorno = 0;
+    salida.append(String.format("\n%-9s %-8s %-8s %-8s\n", "Proceso", "Rafaga", "Espera", "Retorno"));
+    for (int i = 0; i < n; i++) {
+        salida.append(String.format("P%-8d %-8d %-8d %-8d\n",
+                i + 1, rafaga[i], espera[i], retorno[i]));
+        totalEspera += espera[i];
+        totalRetorno += retorno[i];
+    }
+
+    salida.append(String.format("\nEspera promedio:  %.2f ms\n", totalEspera / n));
+    salida.append(String.format("Retorno promedio: %.2f ms\n", totalRetorno / n));
+
+    // 2. Mostrar el resultado dentro del JDialog "RR"
+    javax.swing.JTextArea areaTexto = new javax.swing.JTextArea(salida.toString());
+    areaTexto.setEditable(false);
+    areaTexto.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 13));
+
+    javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(areaTexto);
+
+    RR.getContentPane().removeAll(); // Limpia contenido previo si ya se abrió antes
+    RR.setLayout(new java.awt.BorderLayout());
+    RR.add(scroll, java.awt.BorderLayout.CENTER);
+    RR.setSize(400, 420); // Ajusta el tamaño a tu gusto
+    RR.setLocationRelativeTo(this); // Centra el diálogo respecto a la ventana principal
+    RR.revalidate();
+    RR.repaint();
+
+    RR.setVisible(true);
+        
+    }//GEN-LAST:event_btnRRActionPerformed
+
     public void calcularFCFS(ProcesosFCFS[]  procesosfcfs){
         Arrays.sort( procesosfcfs, Comparator.comparingInt((ProcesosFCFS p) -> p.llegadaFCFS).thenComparing(p -> p.idFCFS));
         
@@ -787,6 +931,7 @@ actualizarMVT();
     private javax.swing.JDialog Menu;
     private javax.swing.JDialog Parcial2;
     private javax.swing.JDialog Parcial3;
+    private javax.swing.JDialog RR;
     private javax.swing.JDialog SJF;
     private javax.swing.JButton Salida;
     private javax.swing.JDialog Semaforo;
@@ -827,6 +972,7 @@ actualizarMVT();
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
